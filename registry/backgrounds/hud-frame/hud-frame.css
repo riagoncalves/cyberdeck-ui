@@ -1,0 +1,53 @@
+.cy-hud-frame {
+  --cy-hud: var(--cy-cyan);
+  position: relative;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--cy-surface);
+  color: var(--cy-text);
+  font-family: var(--cy-font-body);
+}
+
+.cy-hud-frame::before,
+.cy-hud-frame::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  opacity: 0.6;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.cy-hud-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--cy-hud);
+  border-left: 2px solid var(--cy-hud);
+}
+
+.cy-hud-frame::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid var(--cy-hud);
+  border-bottom: 2px solid var(--cy-hud);
+}
+
+.cy-hud-frame:hover::before,
+.cy-hud-frame:hover::after,
+.cy-hud-frame:focus-within::before,
+.cy-hud-frame:focus-within::after {
+  width: 26px;
+  height: 26px;
+  opacity: 1;
+  filter: drop-shadow(0 0 4px var(--cy-hud));
+}
+
+.cy-hud-frame p {
+  margin: 0;
+}
+
+.cy-hud-frame code {
+  color: var(--cy-yellow);
+  font-family: var(--cy-font-mono);
+}

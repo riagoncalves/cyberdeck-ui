@@ -1,0 +1,73 @@
+.cy-grid-scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 22rem;
+  overflow: hidden;
+  background: var(--cy-bg);
+}
+
+.cy-grid-scene__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(185, 103, 255, 0.25), transparent 45%),
+    radial-gradient(circle at 10% 50%, rgba(0, 240, 255, 0.12), transparent 40%);
+}
+
+.cy-grid-scene__horizon {
+  position: absolute;
+  top: 55%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgba(255, 42, 109, 0.7);
+  box-shadow: 0 0 30px 8px rgba(255, 42, 109, 0.35);
+}
+
+/* Perspective floor, scrolling towards the viewer */
+.cy-grid-scene__floor {
+  position: absolute;
+  top: 55%;
+  right: -50%;
+  left: -50%;
+  height: 90%;
+  background-image:
+    linear-gradient(rgba(255, 42, 109, 0.45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.3) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: perspective(400px) rotateX(65deg);
+  transform-origin: center top;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%);
+  animation: cy-grid-move 4s linear infinite;
+}
+
+@keyframes cy-grid-move {
+  from { background-position: 0 0; }
+  to { background-position: 0 60px; }
+}
+
+.cy-grid-scene__content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+  text-align: center;
+}
+
+.cy-grid-scene__content h2 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--cy-font-display);
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: var(--cy-glow-pink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cy-grid-scene__floor {
+    animation: none;
+  }
+}

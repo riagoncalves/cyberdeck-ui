@@ -1,0 +1,45 @@
+/* Add to any container. For the whole page, use .cy-scanlines--screen on an empty div. */
+.cy-scanlines {
+  position: relative;
+}
+
+.cy-scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.04) 0,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.cy-scanlines--screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Demo container only */
+.cy-scanlines-demo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 30rem;
+  min-height: 10rem;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.15), transparent 70%), var(--cy-surface);
+}
+
+.cy-scanlines-demo p {
+  margin: 0;
+  color: var(--cy-cyan);
+  font-family: var(--cy-font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-shadow: var(--cy-glow-cyan);
+}
