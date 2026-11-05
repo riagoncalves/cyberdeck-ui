@@ -1,0 +1,54 @@
+.cy-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--cy-text);
+  font-family: var(--cy-font-body);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.cy-check__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.cy-check__box {
+  position: relative;
+  flex-shrink: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 1px solid var(--cy-pink);
+  background: var(--cy-surface);
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+/* Check mark */
+.cy-check__box::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 6px;
+  width: 5px;
+  height: 10px;
+  border: solid #000;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.15s var(--cy-ease);
+}
+
+.cy-check__input:checked + .cy-check__box {
+  background: var(--cy-pink);
+  box-shadow: 0 0 12px rgba(255, 42, 109, 0.6);
+}
+
+.cy-check__input:checked + .cy-check__box::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.cy-check__input:focus-visible + .cy-check__box {
+  outline: 2px solid var(--cy-yellow);
+  outline-offset: 3px;
+}

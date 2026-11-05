@@ -1,0 +1,76 @@
+.cy-search {
+  width: 100%;
+  max-width: 28rem;
+}
+
+.cy-search__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cy-search__field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  background: rgba(7, 5, 13, 0.8);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cy-search__field:focus-within {
+  border-color: var(--cy-cyan);
+  box-shadow: 0 0 0 1px var(--cy-cyan), var(--cy-glow-cyan);
+}
+
+.cy-search__icon {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: var(--cy-cyan);
+  stroke-width: 2;
+  stroke-linecap: square;
+}
+
+.cy-search__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.85rem 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font-family: var(--cy-font-mono);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.cy-search__input::placeholder {
+  color: #4b5563;
+}
+
+.cy-search__input::-webkit-search-cancel-button {
+  filter: hue-rotate(150deg) saturate(3);
+  cursor: pointer;
+}
+
+.cy-search__kbd {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-bottom-width: 2px;
+  color: var(--cy-cyan);
+  font-family: var(--cy-font-mono);
+  font-size: 0.8rem;
+  transition: opacity 0.15s;
+}
+
+/* Hide the shortcut hint while typing. */
+.cy-search__field:focus-within .cy-search__kbd,
+.cy-search__input:not(:placeholder-shown) + .cy-search__kbd {
+  opacity: 0;
+}

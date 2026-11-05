@@ -1,0 +1,64 @@
+.cy-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cy-label {
+  color: var(--cy-pink);
+  font-family: var(--cy-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.cy-field__error {
+  margin: 0;
+  color: var(--cy-pink);
+  font-family: var(--cy-font-mono);
+  font-size: 0.8rem;
+}
+
+.cy-select {
+  position: relative;
+}
+
+.cy-select select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: 0;
+  background: rgba(7, 5, 13, 0.8);
+  color: #fff;
+  font-family: var(--cy-font-mono);
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  padding-right: 2.75rem;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.cy-select select:focus {
+  outline: none;
+  border-color: var(--cy-cyan);
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.25);
+}
+
+.cy-select option {
+  background: var(--cy-surface);
+}
+
+/* Chevron */
+.cy-select::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 1.1rem;
+  width: 7px;
+  height: 7px;
+  border: solid var(--cy-cyan);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
