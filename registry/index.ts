@@ -274,6 +274,7 @@ export const CATEGORIES: CategoryMeta[] = [
         description: 'Progress through a multi-step flow: completed, current and upcoming steps, with aria-current.',
         usage: `<Stepper label="Setup progress" steps={['Identity', 'Implants', 'Loadout', 'Deploy']} current={2} />`,
         previewHeight: 180,
+        previewLayout: 'stack',
       },
     ],
   },
