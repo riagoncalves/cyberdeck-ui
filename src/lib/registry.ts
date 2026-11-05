@@ -61,6 +61,10 @@ const PREVIEW_LAYOUTS: Record<NonNullable<ComponentMeta['previewLayout']>, strin
   top: 'display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:1.5rem;padding:2rem;',
 };
 
+// Demo links point at '#', which in a srcdoc iframe resolves to the parent page and loads it inside the preview.
+const PREVIEW_SCRIPT = `document.addEventListener('click',(e)=>{if(e.target.closest('a[href]'))e.preventDefault();});
+document.addEventListener('submit',(e)=>e.preventDefault());`;
+
 const previewDocument = (meta: ComponentMeta, html: string, css: string, js?: string) => {
   const layout = PREVIEW_LAYOUTS[meta.previewLayout ?? 'center'];
   const stackWidth = meta.previewLayout === 'stack' ? 'body>*{width:min(100%,32rem);}' : '';
@@ -74,7 +78,7 @@ const previewDocument = (meta: ComponentMeta, html: string, css: string, js?: st
 html,body{min-height:100%}
 body{margin:0;min-height:100vh;${layout}background:radial-gradient(circle at 50% 0%,rgba(185,103,255,.12),transparent 60%),var(--cy-bg);color:var(--cy-text);font-family:var(--cy-font-body);}
 ${stackWidth}${fillWidth}</style>
-<style>${css}</style></head><body>
+<style>${css}</style><script>${PREVIEW_SCRIPT}</script></head><body>
 ${html}
 ${js ? `<script>${js}</script>` : ''}
 </body></html>`;
