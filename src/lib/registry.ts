@@ -58,6 +58,7 @@ const PREVIEW_LAYOUTS: Record<NonNullable<ComponentMeta['previewLayout']>, strin
   center: 'display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.5rem;padding:2rem;',
   stack: 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:2rem;',
   fill: 'display:flex;flex-direction:column;justify-content:center;padding:0;',
+  top: 'display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:1.5rem;padding:2rem;',
 };
 
 const previewDocument = (meta: ComponentMeta, html: string, css: string, js?: string) => {

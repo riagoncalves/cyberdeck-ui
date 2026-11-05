@@ -15,8 +15,9 @@ export interface ComponentMeta {
    * center: side by side, centred (default).
    * stack: one per row, up to a readable width (forms, alerts, tables).
    * fill: edge to edge, for full-bleed components like backgrounds.
+   * top: centred horizontally, pinned to the top, for triggers that open downwards (menus).
    */
-  previewLayout?: 'center' | 'stack' | 'fill';
+  previewLayout?: 'center' | 'stack' | 'fill' | 'top';
 }
 
 export interface CategoryMeta {
@@ -427,7 +428,8 @@ export const CATEGORIES: CategoryMeta[] = [
         name: 'Dropdown Menu',
         description: 'A menu button following the ARIA menu pattern: arrow keys, Home/End, Escape and click outside.',
         usage: `<DropdownMenu\n  label="Actions"\n  items={[\n    { label: 'Scan network', shortcut: 'Ctrl S', onSelect: scan },\n    'separator',\n    { label: 'Wipe drive', danger: true, onSelect: wipe },\n  ]}\n/>`,
-        previewHeight: 360,
+        previewHeight: 320,
+        previewLayout: 'top',
       },
       {
         slug: 'command-palette',
