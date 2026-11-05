@@ -1,0 +1,26 @@
+<button class="cy-cmdk-open" type="button" data-cy-cmdk-open="cy-cmdk">
+  Command palette <kbd>Ctrl K</kbd>
+</button>
+
+<dialog class="cy-cmdk" id="cy-cmdk" aria-label="Command palette">
+  <div class="cy-cmdk__search">
+    <span class="cy-cmdk__prompt" aria-hidden="true">&gt;</span>
+    <input class="cy-cmdk__input" type="text" role="combobox" aria-expanded="true" aria-controls="cy-cmdk-list"
+      aria-autocomplete="list" aria-label="Type a command" placeholder="Type a command…" autocomplete="off" spellcheck="false">
+  </div>
+  <ul class="cy-cmdk__list" id="cy-cmdk-list" role="listbox" aria-label="Commands">
+    <li class="cy-cmdk__item" id="cy-cmdk-scan" role="option" aria-selected="false" data-command="scan"><span>Scan network</span><small>System</small></li>
+    <li class="cy-cmdk__item" id="cy-cmdk-uplink" role="option" aria-selected="false" data-command="uplink"><span>Open secure uplink</span><small>Network</small></li>
+    <li class="cy-cmdk__item" id="cy-cmdk-trace" role="option" aria-selected="false" data-command="trace"><span>Trace last connection</span><small>Network</small></li>
+    <li class="cy-cmdk__item" id="cy-cmdk-decrypt" role="option" aria-selected="false" data-command="decrypt"><span>Decrypt shard</span><small>Data</small></li>
+    <li class="cy-cmdk__item" id="cy-cmdk-backup" role="option" aria-selected="false" data-command="backup"><span>Back up memory</span><small>Data</small></li>
+    <li class="cy-cmdk__item" id="cy-cmdk-theme" role="option" aria-selected="false" data-command="theme"><span>Toggle night mode</span><small>Settings</small></li>
+    <li class="cy-cmdk__item" id="cy-cmdk-logout" role="option" aria-selected="false" data-command="logout"><span>Disconnect</span><small>Session</small></li>
+  </ul>
+  <p class="cy-cmdk__empty" hidden>No matching commands</p>
+  <footer class="cy-cmdk__footer" aria-hidden="true">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+    <span><kbd>Enter</kbd> Run</span>
+    <span><kbd>Esc</kbd> Close</span>
+  </footer>
+</dialog>

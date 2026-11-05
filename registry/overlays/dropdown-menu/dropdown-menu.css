@@ -1,0 +1,113 @@
+.cy-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.cy-menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid rgba(0, 240, 255, 0.6);
+  background: transparent;
+  color: var(--cy-cyan);
+  font-family: var(--cy-font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+.cy-menu__trigger:hover,
+.cy-menu__trigger:focus-visible,
+.cy-menu__trigger[aria-expanded='true'] {
+  outline: none;
+  background: rgba(0, 240, 255, 0.1);
+  box-shadow: var(--cy-glow-cyan);
+}
+
+.cy-menu__caret {
+  transition: transform 0.15s;
+}
+
+.cy-menu__trigger[aria-expanded='true'] .cy-menu__caret {
+  transform: rotate(180deg);
+}
+
+.cy-menu__list {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 10;
+  min-width: 15rem;
+  margin: 0;
+  padding: 0.35rem;
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  background: var(--cy-surface);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(0, 240, 255, 0.12);
+  list-style: none;
+  animation: cy-menu-in 0.15s var(--cy-ease);
+}
+
+.cy-menu__list[hidden] {
+  display: none;
+}
+
+.cy-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--cy-text);
+  font-family: var(--cy-font-body);
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cy-menu__item:hover,
+.cy-menu__item:focus {
+  outline: none;
+  background: rgba(0, 240, 255, 0.1);
+  box-shadow: inset 2px 0 0 var(--cy-cyan);
+  color: var(--cy-cyan);
+}
+
+.cy-menu__item kbd {
+  color: var(--cy-dim);
+  font-family: var(--cy-font-mono);
+  font-size: 0.75rem;
+}
+
+.cy-menu__item--danger {
+  color: var(--cy-pink);
+}
+
+.cy-menu__item--danger:hover,
+.cy-menu__item--danger:focus {
+  background: rgba(255, 42, 109, 0.1);
+  box-shadow: inset 2px 0 0 var(--cy-pink);
+  color: var(--cy-pink);
+}
+
+.cy-menu__separator {
+  height: 1px;
+  margin: 0.35rem 0.25rem;
+  background: var(--cy-border);
+}
+
+@keyframes cy-menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cy-menu__list {
+    animation: none;
+  }
+}
