@@ -1,0 +1,22 @@
+.cy-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid rgba(0, 240, 255, 0.5);
+  background: rgba(7, 5, 13, 0.85);
+  color: var(--cy-cyan);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.cy-icon-btn:hover,
+.cy-icon-btn:focus-visible {
+  outline: none;
+  background: var(--cy-cyan);
+  color: #000;
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.6);
+}

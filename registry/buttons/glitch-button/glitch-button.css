@@ -1,0 +1,71 @@
+.cy-btn-glitch {
+  position: relative;
+  padding: 0.85rem 2rem;
+  border: 1px solid var(--cy-pink);
+  background: var(--cy-surface);
+  color: var(--cy-text);
+  font-family: var(--cy-font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: box-shadow 0.2s, color 0.2s;
+}
+
+/* Two copies of the label, sliced and offset while hovered */
+.cy-btn-glitch::before,
+.cy-btn-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: inherit;
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+
+.cy-btn-glitch::before { color: var(--cy-cyan); }
+.cy-btn-glitch::after { color: var(--cy-pink); }
+
+.cy-btn-glitch:hover,
+.cy-btn-glitch:focus-visible {
+  outline: none;
+  color: #fff;
+  box-shadow: 0 0 18px rgba(255, 42, 109, 0.45);
+}
+
+.cy-btn-glitch:hover::before,
+.cy-btn-glitch:focus-visible::before {
+  animation: cy-btn-glitch-a 0.45s steps(2) infinite;
+}
+
+.cy-btn-glitch:hover::after,
+.cy-btn-glitch:focus-visible::after {
+  animation: cy-btn-glitch-b 0.45s steps(2) infinite reverse;
+}
+
+@keyframes cy-btn-glitch-a {
+  0% { clip-path: inset(20% 0 60% 0); transform: translate(-4px, 0); }
+  25% { clip-path: inset(60% 0 10% 0); transform: translate(4px, 0); }
+  50% { clip-path: inset(40% 0 40% 0); transform: translate(-2px, 0); }
+  75% { clip-path: inset(80% 0 5% 0); transform: translate(3px, 0); }
+  100% { clip-path: inset(10% 0 75% 0); transform: translate(-3px, 0); }
+}
+
+@keyframes cy-btn-glitch-b {
+  0% { clip-path: inset(70% 0 10% 0); transform: translate(3px, 0); }
+  25% { clip-path: inset(15% 0 70% 0); transform: translate(-3px, 0); }
+  50% { clip-path: inset(50% 0 30% 0); transform: translate(2px, 0); }
+  75% { clip-path: inset(5% 0 85% 0); transform: translate(-4px, 0); }
+  100% { clip-path: inset(35% 0 45% 0); transform: translate(4px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cy-btn-glitch::before,
+  .cy-btn-glitch::after {
+    display: none;
+  }
+}

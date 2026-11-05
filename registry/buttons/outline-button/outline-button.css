@@ -1,0 +1,35 @@
+.cy-btn-outline {
+  --cy-btn: 0 240 255; /* RGB channels of the accent colour */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.75rem;
+  border: 1px solid rgb(var(--cy-btn) / 0.6);
+  background: transparent;
+  color: rgb(var(--cy-btn));
+  font-family: var(--cy-font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.cy-btn-outline--pink {
+  --cy-btn: 255 42 109;
+}
+
+.cy-btn-outline:hover,
+.cy-btn-outline:focus-visible {
+  outline: none;
+  border-color: rgb(var(--cy-btn));
+  background: rgb(var(--cy-btn) / 0.1);
+  box-shadow: 0 0 20px rgb(var(--cy-btn) / 0.35), inset 0 0 12px rgb(var(--cy-btn) / 0.15);
+}
+
+.cy-btn-outline:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

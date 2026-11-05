@@ -1,0 +1,37 @@
+.cy-btn-neon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.75rem;
+  border: 0;
+  background: var(--cy-yellow);
+  color: #000;
+  font-family: var(--cy-font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(
+    0 0, calc(100% - var(--cy-cut)) 0, 100% var(--cy-cut),
+    100% 100%, var(--cy-cut) 100%, 0 calc(100% - var(--cy-cut))
+  );
+  transition: background-color 0.2s var(--cy-ease), transform 0.2s var(--cy-ease);
+}
+
+/* clip-path also clips outlines, so focus uses the same colour change as hover */
+.cy-btn-neon:hover:not(:disabled),
+.cy-btn-neon:focus-visible {
+  background: var(--cy-cyan);
+  outline: none;
+}
+
+.cy-btn-neon:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.cy-btn-neon:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
