@@ -1,0 +1,35 @@
+.cy-neon {
+  --cy-neon: 0 240 255; /* RGB channels of the glow */
+  margin: 0;
+  color: #fff;
+  font-family: var(--cy-font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 4px #fff,
+    0 0 10px rgb(var(--cy-neon)),
+    0 0 24px rgb(var(--cy-neon)),
+    0 0 48px rgb(var(--cy-neon) / 0.6);
+}
+
+.cy-neon--pink { --cy-neon: 255 42 109; }
+.cy-neon--yellow { --cy-neon: 252 238 10; }
+.cy-neon--green { --cy-neon: 5 255 161; }
+
+/* A sign with a loose wire */
+.cy-neon--flicker {
+  animation: cy-neon-flicker 4s infinite;
+}
+
+@keyframes cy-neon-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.35; text-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cy-neon--flicker {
+    animation: none;
+  }
+}

@@ -1,0 +1,28 @@
+.cy-prompt {
+  margin: 0;
+  color: var(--cy-cyan);
+  font-family: var(--cy-font-mono);
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.cy-prompt::before {
+  content: '> ';
+}
+
+.cy-prompt::after {
+  content: '_';
+  margin-left: 2px;
+  animation: cy-prompt-blink 1s steps(1) infinite;
+}
+
+@keyframes cy-prompt-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cy-prompt::after {
+    animation: none;
+  }
+}

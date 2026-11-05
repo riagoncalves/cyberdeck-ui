@@ -1,0 +1,68 @@
+.cy-glitch {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  color: #fff;
+  font-family: var(--cy-font-display);
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: var(--cy-glow-pink);
+}
+
+.cy-glitch::before,
+.cy-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.cy-glitch::before {
+  color: var(--cy-cyan);
+  transform: translate(-2px, 0);
+  animation: cy-glitch-top 3.5s infinite steps(1);
+}
+
+.cy-glitch::after {
+  color: var(--cy-pink);
+  transform: translate(2px, 0);
+  animation: cy-glitch-bottom 3.5s infinite steps(1);
+}
+
+/* Only glitch while hovered */
+.cy-glitch--hover::before,
+.cy-glitch--hover::after {
+  animation-duration: 1.2s;
+  animation-play-state: paused;
+}
+
+.cy-glitch--hover:hover::before,
+.cy-glitch--hover:hover::after {
+  animation-play-state: running;
+}
+
+@keyframes cy-glitch-top {
+  0%, 88%, 100% { clip-path: inset(0 0 100% 0); }
+  89% { clip-path: inset(10% 0 60% 0); transform: translate(-6px, -1px); }
+  91% { clip-path: inset(40% 0 35% 0); transform: translate(5px, 1px); }
+  93% { clip-path: inset(70% 0 5% 0); transform: translate(-3px, 0); }
+  95% { clip-path: inset(0 0 100% 0); }
+}
+
+@keyframes cy-glitch-bottom {
+  0%, 89%, 100% { clip-path: inset(100% 0 0 0); }
+  90% { clip-path: inset(55% 0 20% 0); transform: translate(6px, 1px); }
+  92% { clip-path: inset(15% 0 70% 0); transform: translate(-5px, -1px); }
+  94% { clip-path: inset(80% 0 2% 0); transform: translate(3px, 0); }
+  96% { clip-path: inset(100% 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cy-glitch::before,
+  .cy-glitch::after {
+    display: none;
+  }
+}
