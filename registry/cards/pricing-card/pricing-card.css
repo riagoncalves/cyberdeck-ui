@@ -1,0 +1,124 @@
+.cy-pricing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 19rem;
+  padding: 1.75rem 1.5rem;
+  border: 1px solid var(--cy-border);
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.05), transparent 40%), var(--cy-surface);
+  color: var(--cy-text);
+  font-family: var(--cy-font-body);
+  clip-path: polygon(0 0, calc(100% - var(--cy-cut)) 0, 100% var(--cy-cut), 100% 100%, var(--cy-cut) 100%, 0 calc(100% - var(--cy-cut)));
+}
+
+.cy-pricing--featured {
+  border-color: rgba(252, 238, 10, 0.6);
+  background: linear-gradient(180deg, rgba(252, 238, 10, 0.08), transparent 45%), var(--cy-surface);
+}
+
+.cy-pricing__badge {
+  align-self: flex-start;
+  padding: 0.25rem 0.6rem;
+  background: var(--cy-yellow);
+  color: #000;
+  font-family: var(--cy-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.cy-pricing__tier {
+  margin: 0;
+  color: var(--cy-cyan);
+  font-family: var(--cy-font-display);
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.cy-pricing--featured .cy-pricing__tier {
+  color: var(--cy-yellow);
+}
+
+.cy-pricing__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.cy-pricing__amount {
+  color: #fff;
+  font-family: var(--cy-font-display);
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.cy-pricing__period {
+  color: var(--cy-dim);
+  font-family: var(--cy-font-mono);
+  font-size: 0.85rem;
+}
+
+.cy-pricing__desc {
+  margin: 0;
+  color: var(--cy-muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.cy-pricing__features {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 1rem 0 0;
+  border-top: 1px dashed rgba(0, 240, 255, 0.2);
+  font-size: 1.05rem;
+  list-style: none;
+}
+
+.cy-pricing__features li {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.cy-pricing__features li::before {
+  content: '▸';
+  color: var(--cy-green);
+}
+
+.cy-pricing__cta {
+  margin-top: auto;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--cy-cyan);
+  color: var(--cy-cyan);
+  font-family: var(--cy-font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.cy-pricing__cta:hover,
+.cy-pricing__cta:focus-visible {
+  outline: none;
+  background: var(--cy-cyan);
+  color: #000;
+}
+
+.cy-pricing--featured .cy-pricing__cta {
+  border-color: var(--cy-yellow);
+  background: var(--cy-yellow);
+  color: #000;
+}
+
+.cy-pricing--featured .cy-pricing__cta:hover,
+.cy-pricing--featured .cy-pricing__cta:focus-visible {
+  border-color: var(--cy-cyan);
+  background: var(--cy-cyan);
+}

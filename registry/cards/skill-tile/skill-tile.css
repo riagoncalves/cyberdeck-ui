@@ -1,0 +1,72 @@
+.cy-skill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cy-skill-tile {
+  --cy-hud: var(--cy-cyan); /* accent; override per tile */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 6.5rem;
+  padding: 1rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(13, 10, 23, 0.8);
+  color: var(--cy-hud);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.cy-skill-tile::before,
+.cy-skill-tile::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0.5;
+  transition: all 0.2s ease;
+}
+
+.cy-skill-tile::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--cy-hud);
+  border-left: 2px solid var(--cy-hud);
+}
+
+.cy-skill-tile::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid var(--cy-hud);
+  border-bottom: 2px solid var(--cy-hud);
+}
+
+.cy-skill-tile span {
+  color: var(--cy-muted);
+  font-family: var(--cy-font-mono);
+  font-size: 0.75rem;
+  text-align: center;
+  transition: color 0.2s;
+}
+
+.cy-skill-tile:hover {
+  border-color: var(--cy-hud);
+  transform: translateY(-4px);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--cy-hud) 25%, transparent);
+}
+
+.cy-skill-tile:hover::before,
+.cy-skill-tile:hover::after {
+  width: 18px;
+  height: 18px;
+  opacity: 1;
+}
+
+.cy-skill-tile:hover span {
+  color: #fff;
+}
