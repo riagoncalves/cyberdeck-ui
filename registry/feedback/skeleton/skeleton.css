@@ -1,0 +1,53 @@
+.cy-skeleton-group {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.7rem 1rem;
+  width: 100%;
+  max-width: 26rem;
+  padding: 1.25rem;
+  border: 1px solid var(--cy-border);
+  background: var(--cy-surface);
+}
+
+/* Lines span the full width, except the two next to a leading block. */
+.cy-skeleton-group > .cy-skeleton {
+  grid-column: 1 / -1;
+}
+
+.cy-skeleton-group > .cy-skeleton--block {
+  grid-row: span 2;
+  grid-column: 1;
+}
+
+.cy-skeleton-group > .cy-skeleton--block + .cy-skeleton,
+.cy-skeleton-group > .cy-skeleton--block + .cy-skeleton + .cy-skeleton {
+  grid-column: 2;
+}
+
+.cy-skeleton {
+  display: block;
+  width: var(--cy-skeleton-width, 100%);
+  height: var(--cy-skeleton-height, 0.75rem);
+  background:
+    linear-gradient(90deg, transparent 40%, rgba(0, 240, 255, 0.22) 50%, transparent 60%) 0 0 / 250% 100%,
+    var(--cy-surface-2);
+  animation: cy-skeleton-scan 1.6s linear infinite;
+}
+
+.cy-skeleton--block {
+  width: var(--cy-skeleton-width, 3.5rem);
+  height: var(--cy-skeleton-height, 3.5rem);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+@keyframes cy-skeleton-scan {
+  from { background-position: 100% 0, 0 0; }
+  to { background-position: 0 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cy-skeleton {
+    animation: none;
+  }
+}

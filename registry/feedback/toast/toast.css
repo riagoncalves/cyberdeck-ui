@@ -1,0 +1,78 @@
+.cy-toast-trigger {
+  padding: 0.7rem 1.4rem;
+  border: 1px solid rgba(0, 240, 255, 0.6);
+  background: transparent;
+  color: var(--cy-cyan);
+  font-family: var(--cy-font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cy-toast-trigger:hover,
+.cy-toast-trigger:focus-visible {
+  outline: none;
+  background: rgba(0, 240, 255, 0.1);
+}
+
+.cy-toast-region {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min(22rem, calc(100vw - 2.5rem));
+}
+
+.cy-toast {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(5, 255, 161, 0.4);
+  border-left: 3px solid var(--cy-green);
+  background: var(--cy-surface);
+  box-shadow: 0 0 24px rgba(5, 255, 161, 0.15);
+  color: var(--cy-text);
+  font-family: var(--cy-font-body);
+  font-size: 1rem;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  animation: cy-toast-in 0.3s var(--cy-ease);
+}
+
+.cy-toast__tag {
+  color: var(--cy-green);
+  font-family: var(--cy-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.cy-toast__close {
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--cy-dim);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cy-toast__close:hover,
+.cy-toast__close:focus-visible {
+  color: var(--cy-pink);
+}
+
+@keyframes cy-toast-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cy-toast {
+    animation: none;
+  }
+}

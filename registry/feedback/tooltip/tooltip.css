@@ -1,0 +1,58 @@
+.cy-tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.cy-tooltip__trigger {
+  padding: 0.25rem 0;
+  border: 0;
+  border-bottom: 1px dashed var(--cy-cyan);
+  background: none;
+  color: var(--cy-cyan);
+  font-family: var(--cy-font-mono);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: help;
+}
+
+.cy-tooltip__bubble {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  z-index: 10;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--cy-pink);
+  background: var(--cy-surface);
+  box-shadow: 0 0 16px rgba(255, 42, 109, 0.3);
+  color: var(--cy-text);
+  font-family: var(--cy-font-mono);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+}
+
+/* Arrow */
+.cy-tooltip__bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid var(--cy-pink);
+  border-bottom: 1px solid var(--cy-pink);
+  background: var(--cy-surface);
+  transform: translate(-50%, -4px) rotate(45deg);
+}
+
+.cy-tooltip:hover .cy-tooltip__bubble,
+.cy-tooltip:focus-within .cy-tooltip__bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}

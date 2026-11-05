@@ -1,0 +1,44 @@
+.cy-alert {
+  --cy-alert: 0 240 255; /* RGB channels; set by the tone modifiers */
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  width: 100%;
+  max-width: 32rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgb(var(--cy-alert) / 0.35);
+  border-left: 3px solid rgb(var(--cy-alert));
+  background: rgb(var(--cy-alert) / 0.06);
+  font-family: var(--cy-font-body);
+}
+
+.cy-alert--success { --cy-alert: 5 255 161; }
+.cy-alert--warning { --cy-alert: 252 238 10; }
+.cy-alert--danger { --cy-alert: 255 42 109; }
+
+.cy-alert__tag {
+  align-self: start;
+  padding: 0.15rem 0.45rem;
+  background: rgb(var(--cy-alert));
+  color: #000;
+  font-family: var(--cy-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.cy-alert__title {
+  margin: 0;
+  color: rgb(var(--cy-alert));
+  font-family: var(--cy-font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cy-alert__body {
+  margin: 0.35rem 0 0;
+  color: var(--cy-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
