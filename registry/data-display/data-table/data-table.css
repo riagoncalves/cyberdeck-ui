@@ -1,0 +1,70 @@
+.cy-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  background: var(--cy-surface);
+}
+
+.cy-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--cy-font-body);
+  font-size: 1rem;
+}
+
+.cy-table caption {
+  padding: 0.85rem 1rem;
+  color: var(--cy-pink);
+  font-family: var(--cy-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.cy-table th {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.3);
+  background: var(--cy-surface-2);
+  color: var(--cy-cyan);
+  font-family: var(--cy-font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.cy-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--cy-text);
+}
+
+.cy-table tbody tr {
+  transition: background-color 0.15s;
+}
+
+.cy-table tbody tr:hover {
+  background: rgba(0, 240, 255, 0.05);
+}
+
+.cy-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cy-table .cy-table__num {
+  font-family: var(--cy-font-mono);
+  text-align: right;
+}
+
+.cy-table__tag {
+  font-family: var(--cy-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cy-table__tag--ok { color: var(--cy-green); }
+.cy-table__tag--warn { color: var(--cy-yellow); }
+.cy-table__tag--off { color: var(--cy-dim); }

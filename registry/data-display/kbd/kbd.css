@@ -1,0 +1,33 @@
+.cy-kbd {
+  display: inline-block;
+  min-width: 1.9em;
+  padding: 0.15em 0.5em;
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  border-bottom-width: 3px;
+  background: linear-gradient(var(--cy-surface-2), var(--cy-surface));
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.12);
+  color: var(--cy-cyan);
+  font-family: var(--cy-font-mono);
+  font-size: 0.85em;
+  line-height: 1.3;
+  text-align: center;
+  text-shadow: 0 0 6px rgba(0, 240, 255, 0.6);
+}
+
+/* A key combination: <kbd class="cy-kbd-combo"><kbd>Ctrl</kbd>+<kbd>K</kbd></kbd> */
+.cy-kbd-combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--cy-dim);
+  font-family: var(--cy-font-mono);
+  font-size: inherit;
+}
+
+/* Optional: body text around the keys. */
+.cy-kbd-text {
+  margin: 0;
+  color: var(--cy-muted);
+  font-family: var(--cy-font-body);
+  font-size: 1.15rem;
+}
