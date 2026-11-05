@@ -1,0 +1,88 @@
+.cy-stepper {
+  display: flex;
+  width: 100%;
+  max-width: 40rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cy-step;
+}
+
+.cy-stepper__step {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--cy-dim);
+  font-family: var(--cy-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  counter-increment: cy-step;
+}
+
+/* Connector to the previous step */
+.cy-stepper__step + .cy-stepper__step::before {
+  content: '';
+  position: absolute;
+  top: calc(1.1rem - 1px);
+  right: calc(50% + 1.6rem);
+  left: calc(-50% + 1.6rem);
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--cy-dim) 0 6px, transparent 6px 10px);
+  opacity: 0.6;
+}
+
+.cy-stepper__step:is([data-state='complete'], [data-state='current'])::before {
+  background: var(--cy-green);
+  box-shadow: 0 0 6px rgba(5, 255, 161, 0.6);
+  opacity: 1;
+}
+
+.cy-stepper__marker {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid currentColor;
+  background: var(--cy-bg);
+  font-size: 0.85rem;
+  transition: box-shadow 0.2s, background-color 0.2s;
+}
+
+.cy-stepper__marker::before {
+  content: counter(cy-step, decimal-leading-zero);
+}
+
+.cy-stepper__step[data-state='complete'] {
+  color: var(--cy-green);
+}
+
+.cy-stepper__step[data-state='complete'] .cy-stepper__marker::before {
+  content: '✓';
+}
+
+.cy-stepper__step[data-state='current'] {
+  color: var(--cy-cyan);
+}
+
+.cy-stepper__step[data-state='current'] .cy-stepper__marker {
+  background: #0a1a24;
+  box-shadow: var(--cy-glow-cyan);
+}
+
+.cy-stepper__step[data-state='current'] .cy-stepper__label {
+  color: #fff;
+}
+
+.cy-stepper__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

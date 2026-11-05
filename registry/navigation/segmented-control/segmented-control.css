@@ -1,0 +1,57 @@
+.cy-segmented {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+.cy-segmented label {
+  cursor: pointer;
+}
+
+.cy-segmented label + label {
+  border-left: 1px solid rgba(255, 42, 109, 0.4);
+}
+
+.cy-segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cy-segmented span {
+  display: block;
+  padding: 0.45rem 1rem;
+  color: var(--cy-muted);
+  font-family: var(--cy-font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.cy-segmented label:hover span {
+  color: var(--cy-cyan);
+}
+
+.cy-segmented input:checked + span {
+  background: rgba(0, 240, 255, 0.12);
+  color: var(--cy-yellow);
+}
+
+.cy-segmented input:focus-visible + span {
+  outline: 2px solid var(--cy-yellow);
+  outline-offset: -2px;
+}
+
+.cy-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

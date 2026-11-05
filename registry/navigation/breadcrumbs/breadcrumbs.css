@@ -1,0 +1,33 @@
+.cy-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--cy-font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.cy-breadcrumbs li + li::before {
+  content: '//';
+  margin: 0 0.75rem;
+  color: rgba(255, 42, 109, 0.7);
+}
+
+.cy-breadcrumbs a {
+  color: var(--cy-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.cy-breadcrumbs a:hover,
+.cy-breadcrumbs a:focus-visible {
+  color: var(--cy-cyan);
+}
+
+.cy-breadcrumbs [aria-current='page'] {
+  color: var(--cy-yellow);
+}
