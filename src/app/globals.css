@@ -107,6 +107,8 @@ code {
   letter-spacing: 0.12em;
   text-decoration: none;
   text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1;
 }
 
 .site-brand span {
@@ -115,6 +117,7 @@ code {
 
 .site-nav {
   display: flex;
+  align-items: center;
   gap: 1.75rem;
   margin: 0;
   padding: 0;
@@ -122,12 +125,15 @@ code {
 }
 
 .site-nav a {
+  display: block;
   color: #d1d5db;
   font-family: var(--cy-font-mono);
   font-size: 0.85rem;
   letter-spacing: 0.18em;
+  line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .site-nav a:hover,
@@ -136,9 +142,12 @@ code {
   text-shadow: var(--cy-glow-cyan);
 }
 
+/* Phones: everything stays on one line, so the brand and links share a centre line. */
 @media (max-width: 40rem) {
-  .site-nav { gap: 1rem; }
-  .site-nav .site-nav__external { display: none; }
+  .site-header { padding: 0 1rem; }
+  .site-brand { font-size: 0.8rem; letter-spacing: 0.06em; }
+  .site-nav { gap: 0.9rem; }
+  .site-nav a { font-size: 0.72rem; letter-spacing: 0.1em; }
 }
 
 /* ---------- Footer ---------- */
