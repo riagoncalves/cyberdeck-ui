@@ -17,8 +17,10 @@
   font-size: 1.1rem;
   font-weight: 900;
   letter-spacing: 0.1em;
+  line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .cy-navbar__brand span {
@@ -28,6 +30,7 @@
 .cy-navbar__links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem 2rem;
   margin: 0;
   padding: 0;
@@ -40,8 +43,10 @@
   font-family: var(--cy-font-mono);
   font-size: 0.85rem;
   letter-spacing: 0.2em;
+  line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
+  white-space: nowrap;
   transition: color 0.2s, text-shadow 0.2s;
 }
 
@@ -66,3 +71,32 @@
 
 .cy-navbar__lang [aria-current] { color: var(--cy-yellow); }
 .cy-navbar__lang i { color: rgba(255, 42, 109, 0.7); font-style: normal; }
+
+/* Phones: brand and actions on top, links in a full-width row that scrolls sideways. */
+@media (max-width: 40rem) {
+  .cy-navbar {
+    gap: 0.75rem 1rem;
+    padding: 0.75rem 1rem 0;
+  }
+
+  .cy-navbar__brand { font-size: 0.95rem; }
+
+  .cy-navbar > nav {
+    order: 3;
+    flex-basis: 100%;
+    margin: 0 -1rem;
+    border-top: 1px solid rgba(0, 240, 255, 0.12);
+  }
+
+  .cy-navbar__links {
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .cy-navbar__links::-webkit-scrollbar { display: none; }
+
+  .cy-navbar__lang { padding-left: 1rem; }
+}
