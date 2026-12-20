@@ -42,3 +42,8 @@
   font-size: 1rem;
   line-height: 1.5;
 }
+
+/* No body text: Angular always renders the element, empty. */
+.cy-alert__body:empty {
+  display: none;
+}

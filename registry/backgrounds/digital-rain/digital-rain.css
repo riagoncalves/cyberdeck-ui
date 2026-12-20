@@ -27,3 +27,8 @@
   text-transform: uppercase;
   text-shadow: var(--cy-glow-cyan);
 }
+
+/* No label: Angular always renders the element, empty. */
+.cy-rain__label:empty {
+  display: none;
+}
