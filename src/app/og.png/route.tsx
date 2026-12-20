@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { iconDataUri, loadGoogleFont } from '@/lib/og';
-import { componentCount, getCategories } from '@/lib/registry';
+import { componentCount } from '@/lib/registry';
 import { OG_IMAGE } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 
@@ -17,7 +17,7 @@ export async function GET() {
     ...(display ? [{ name: 'Orbitron', data: display, weight: 900 as const, style: 'normal' as const }] : []),
     ...(mono ? [{ name: 'Share Tech Mono', data: mono, weight: 400 as const, style: 'normal' as const }] : []),
   ];
-  const chips = [`${componentCount()} components`, `${getCategories().length} categories`, 'HTML + CSS', 'React + TypeScript'];
+  const chips = [`${componentCount()} components`, 'HTML + CSS', 'React · Vue · Angular · Svelte'];
 
   return new ImageResponse(
     (
@@ -55,7 +55,7 @@ export async function GET() {
           >
             CYBERDECK UI
           </span>
-          <span style={{ fontSize: 29, color: '#9ca3af' }}>{SITE.tagline}</span>
+          <span style={{ fontSize: 26, color: '#9ca3af' }}>{SITE.tagline}</span>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>

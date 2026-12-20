@@ -23,7 +23,7 @@ export default function Home() {
             <ul className='cy-chips site-stats' aria-label='Library at a glance'>
               <li>{componentCount()} components</li>
               <li>{categories.length} categories</li>
-              <li>HTML + React</li>
+              <li>HTML, React, Vue, Angular, Svelte</li>
               <li>No dependencies</li>
             </ul>
             <div className='site-hero__actions'>
@@ -38,8 +38,8 @@ export default function Home() {
         <span className='site-eyebrow'>{'// Catalogue'}</span>
         <h2 id='categories-title'>Components by type</h2>
         <p className='site-hero__tagline'>
-          Buttons, forms, navigation, feedback, overlays and effects. Every component comes as plain HTML/CSS and as a
-          typed React component, with no dependencies.
+          Buttons, forms, navigation, feedback, overlays and effects. Every component comes as plain HTML/CSS and as
+          typed React, Vue, Angular and Svelte components, with no dependencies.
         </p>
         <CategoryGrid categories={categories} />
       </section>

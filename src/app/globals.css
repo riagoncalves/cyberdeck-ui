@@ -480,6 +480,14 @@ code {
   color: var(--cy-yellow);
 }
 
+/* Five formats: keep the toggle on one row on phones. */
+@media (max-width: 30rem) {
+  .site-toggle button {
+    padding: 0.35rem 0.55rem;
+    letter-spacing: 0.06em;
+  }
+}
+
 .site-preview {
   display: block;
   width: 100%;

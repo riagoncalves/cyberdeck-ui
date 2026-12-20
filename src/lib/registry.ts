@@ -2,12 +2,23 @@ import 'server-only';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHighlighter, type Highlighter } from 'shiki';
-import { CATEGORIES, type CategoryMeta, type ComponentMeta } from '@registry/index';
+import { CATEGORIES, type CategoryMeta, type ComponentMeta, type Framework } from '@registry/index';
 import { SITE } from './site';
 
 const REGISTRY_DIR = path.join(process.cwd(), 'registry');
 
-export type Lang = 'html' | 'css' | 'javascript' | 'tsx' | 'bash';
+export type Lang = 'html' | 'css' | 'javascript' | 'tsx' | 'bash' | 'vue' | 'svelte' | 'angular-ts' | 'angular-html';
+
+/** Every way a component can be copied: plain HTML, or one of the frameworks. */
+export type Format = 'html' | Framework;
+
+/** Language of each framework's usage example. */
+const USAGE_LANG: Record<Framework, Lang> = {
+  react: 'tsx',
+  vue: 'vue',
+  angular: 'angular-html',
+  svelte: 'svelte',
+};
 
 export interface SourceFile {
   name: string;
@@ -17,14 +28,16 @@ export interface SourceFile {
   highlighted: string;
 }
 
+export interface FormatCode {
+  /** HTML: markup, styles and (optional) script. Frameworks: the component file(s) and the stylesheet. */
+  files: SourceFile[];
+  /** Usage example: frameworks only. */
+  usage?: { code: string; highlighted: string };
+}
+
 export interface LoadedComponent extends ComponentMeta {
   category: string;
-  /** HTML version: markup, styles and (optional) script. */
-  htmlFiles: SourceFile[];
-  /** React version: the component and its stylesheet. */
-  reactFiles: SourceFile[];
-  usage: string;
-  usageHighlighted: string;
+  formats: Record<Format, FormatCode>;
   /** Full document rendered in the preview iframe. */
   previewDoc: string;
 }
@@ -34,7 +47,7 @@ let highlighter: Promise<Highlighter> | undefined;
 const getHighlighter = () => {
   highlighter ??= createHighlighter({
     themes: ['synthwave-84'],
-    langs: ['html', 'css', 'javascript', 'tsx', 'bash'],
+    langs: ['html', 'css', 'javascript', 'tsx', 'bash', 'vue', 'svelte', 'angular-ts', 'angular-html'],
   });
   return highlighter;
 };
@@ -84,48 +97,82 @@ ${js ? `<script>${js}</script>` : ''}
 </body></html>`;
 };
 
-const pascalFileIn = (dir: string) => {
-  const file = fs.readdirSync(dir).find((name) => name.endsWith('.tsx'));
-  if (!file) throw new Error(`No React component in ${dir}`);
-  return file;
+/** How each framework's component files are named, and highlighted. */
+const FRAMEWORK_FILES: Record<Framework, { test: (name: string) => boolean; lang: Lang }> = {
+  react: { test: (name) => name.endsWith('.tsx'), lang: 'tsx' },
+  vue: { test: (name) => name.endsWith('.vue'), lang: 'vue' },
+  angular: { test: (name) => name.endsWith('.component.ts'), lang: 'angular-ts' },
+  svelte: { test: (name) => name.endsWith('.svelte'), lang: 'svelte' },
 };
+
+export const FRAMEWORKS = Object.keys(FRAMEWORK_FILES) as Framework[];
+
+export interface RawFile {
+  name: string;
+  code: string;
+}
 
 export interface ComponentSources {
   html: string;
   css: string;
   js?: string;
-  reactFile: string;
-  react: string;
+  /** Each framework's component file(s), e.g. Skeleton.vue and SkeletonGroup.vue. */
+  frameworks: Record<Framework, RawFile[]>;
 }
 
 /** The raw files of one component, as stored in the registry. */
 export const getComponentSources = (category: string, slug: string): ComponentSources => {
   const dir = path.join(REGISTRY_DIR, category, slug);
-  const reactFile = pascalFileIn(dir);
+  const names = fs.readdirSync(dir).sort();
+
+  const frameworkFiles = (framework: Framework): RawFile[] => {
+    const files = names.filter(FRAMEWORK_FILES[framework].test).map((name) => ({ name, code: read(category, slug, name) }));
+    if (!files.length) throw new Error(`No ${framework} component in ${dir}`);
+    return files;
+  };
 
   return {
     html: read(category, slug, `${slug}.html`),
     css: read(category, slug, `${slug}.css`),
-    js: fs.existsSync(path.join(dir, `${slug}.js`)) ? read(category, slug, `${slug}.js`) : undefined,
-    reactFile,
-    react: read(category, slug, reactFile),
+    js: names.includes(`${slug}.js`) ? read(category, slug, `${slug}.js`) : undefined,
+    frameworks: Object.fromEntries(FRAMEWORKS.map((framework) => [framework, frameworkFiles(framework)])) as Record<
+      Framework,
+      RawFile[]
+    >,
   };
 };
 
 const loadComponent = async (category: string, meta: ComponentMeta): Promise<LoadedComponent> => {
-  const { html, css, js, reactFile, react } = getComponentSources(category, meta.slug);
+  const { html, css, js, frameworks } = getComponentSources(category, meta.slug);
+  // One object for every format, so the page serialises the highlighted CSS once.
   const cssFile = await toFile(`${meta.slug}.css`, 'css', css);
+
+  const loadFramework = async (framework: Framework): Promise<FormatCode> => ({
+    files: [
+      ...(await Promise.all(frameworks[framework].map((file) => toFile(file.name, FRAMEWORK_FILES[framework].lang, file.code)))),
+      cssFile,
+    ],
+    usage: { code: meta.usage[framework], highlighted: await highlight(meta.usage[framework], USAGE_LANG[framework]) },
+  });
+
+  const [react, vue, angular, svelte] = await Promise.all(FRAMEWORKS.map(loadFramework));
 
   return {
     ...meta,
     category,
-    htmlFiles: [
-      await toFile(`${meta.slug}.html`, 'html', html),
-      cssFile,
-      ...(js ? [await toFile(`${meta.slug}.js`, 'javascript', js)] : []),
-    ],
-    reactFiles: [await toFile(reactFile, 'tsx', react), cssFile],
-    usageHighlighted: await highlight(meta.usage, 'tsx'),
+    formats: {
+      html: {
+        files: [
+          await toFile(`${meta.slug}.html`, 'html', html),
+          cssFile,
+          ...(js ? [await toFile(`${meta.slug}.js`, 'javascript', js)] : []),
+        ],
+      },
+      react,
+      vue,
+      angular,
+      svelte,
+    },
     previewDoc: previewDocument(meta, html, css, js),
   };
 };

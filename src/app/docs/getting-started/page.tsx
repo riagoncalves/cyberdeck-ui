@@ -9,7 +9,7 @@ import { SITE } from '@/lib/site';
 
 const TITLE = 'Get started';
 const DESCRIPTION =
-  'How to use Cyberdeck UI: load the fonts, add the design tokens once, then copy any cyberpunk component as HTML/CSS or React. Theming, accessibility and license.';
+  'How to use Cyberdeck UI: load the fonts, add the design tokens once, then copy any cyberpunk component as HTML/CSS, React, Vue, Angular or Svelte. Theming, accessibility and license.';
 const PATH = '/docs/getting-started';
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
@@ -37,6 +37,36 @@ import { NeonButton } from '@/components/cyberdeck/NeonButton';
 export default function Page() {
   return <NeonButton>Jack in</NeonButton>;
 }
+`;
+
+const VUE_USAGE = `<!-- Import tokens.css once, in main.ts: import './tokens.css'; -->
+<script setup lang="ts">
+import NeonButton from '@/components/cyberdeck/NeonButton.vue';
+</script>
+
+<template>
+  <NeonButton>Jack in</NeonButton>
+</template>
+`;
+
+const ANGULAR_USAGE = `// Add tokens.css once, in angular.json: "styles": ["src/tokens.css", "src/styles.css"]
+import { Component } from '@angular/core';
+import { NeonButton } from './cyberdeck/neon-button.component';
+
+@Component({
+  selector: 'app-root',
+  imports: [NeonButton],
+  template: \`<button cyNeonButton type="button">Jack in</button>\`,
+})
+export class App {}
+`;
+
+const SVELTE_USAGE = `<!-- Import tokens.css once, e.g. in src/routes/+layout.svelte (SvelteKit) -->
+<script lang="ts">
+  import NeonButton from '$lib/cyberdeck/NeonButton.svelte';
+</script>
+
+<NeonButton>Jack in</NeonButton>
 `;
 
 const THEME_OVERRIDE = `:root {
@@ -98,13 +128,33 @@ export default function GettingStarted() {
             imports. Components that use hooks start with <code>&apos;use client&apos;</code>, so they drop straight
             into the Next.js App Router.
           </li>
+          <li>
+            <strong>Vue</strong>: a <code>&lt;script setup lang=&quot;ts&quot;&gt;</code> single-file component for
+            Vue 3.5+, plus the same CSS file, which it imports. Form controls and overlays support{' '}
+            <code>v-model</code>.
+          </li>
+          <li>
+            <strong>Angular</strong>: a standalone <code>.component.ts</code> with signal inputs, for Angular 20+.
+            It loads the same CSS file with <code>styleUrl</code>, without view encapsulation, so the{' '}
+            <code>cy-</code> classes apply as they are. Form controls and overlays use two-way bindings like{' '}
+            <code>[(value)]</code>, <code>[(checked)]</code> and <code>[(open)]</code>. Simple wrappers are
+            attribute components on native elements, e.g. <code>&lt;button cyNeonButton&gt;</code>.
+          </li>
+          <li>
+            <strong>Svelte</strong>: a <code>.svelte</code> component for Svelte 5.20+ (runes), plus the same CSS
+            file, which it imports. Form controls and overlays support <code>bind:</code>.
+          </li>
         </ul>
+        <p>Every format shows a usage example under its source.</p>
         <CodeBlock code={HTML_USAGE} lang='html' title='HTML' />
         <CodeBlock code={REACT_USAGE} lang='tsx' title='React' />
         <p>
           With the Next.js Pages Router, global CSS can only be imported in <code>_app</code>: import the component
           stylesheets there instead of inside the components.
         </p>
+        <CodeBlock code={VUE_USAGE} lang='vue' title='Vue' />
+        <CodeBlock code={ANGULAR_USAGE} lang='angular-ts' title='Angular' />
+        <CodeBlock code={SVELTE_USAGE} lang='svelte' title='Svelte' />
 
         <h2>4. Make it yours</h2>
         <p>

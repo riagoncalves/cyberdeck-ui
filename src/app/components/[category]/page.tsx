@@ -12,7 +12,7 @@ const titleOf = (category: CategoryMeta) => `${category.name} components`;
 const descriptionOf = (category: CategoryMeta) =>
   `${category.description} ${category.components.length} cyberpunk components (${category.components
     .map((component) => component.name)
-    .join(', ')}), copy-paste as HTML/CSS or React.`;
+    .join(', ')}), copy-paste as HTML/CSS, React, Vue, Angular or Svelte.`;
 
 export const dynamicParams = false;
 

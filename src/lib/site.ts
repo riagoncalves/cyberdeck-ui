@@ -1,15 +1,18 @@
 // Site-wide settings, in one place so the library is easy to rename.
 export const SITE = {
   name: 'Cyberdeck UI',
-  tagline: 'Copy-paste cyberpunk components for the web, in HTML/CSS and React.',
+  tagline: 'Copy-paste cyberpunk components for HTML, React, Vue, Angular and Svelte.',
   description:
-    'A free, open-source library of cyberpunk UI components: neon buttons, glitch text, HUD cards, forms, menus, a command palette, backgrounds and more. Every component comes as plain HTML/CSS and as a typed React component, with no dependencies.',
+    'A free, open-source library of cyberpunk UI components: neon buttons, glitch text, HUD cards, forms, menus, a command palette, backgrounds and more. Every component comes as plain HTML/CSS and as typed React, Vue, Angular and Svelte components, with no dependencies.',
   keywords: [
     'cyberpunk UI',
     'cyberpunk components',
     'neon UI components',
     'copy paste components',
     'React components',
+    'Vue components',
+    'Angular components',
+    'Svelte components',
     'HTML CSS components',
     'glitch effect CSS',
     'sci-fi UI',
