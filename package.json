@@ -9,7 +9,10 @@
     "start": "npx serve@latest out",
     "preview": "yarn build && yarn start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && yarn typecheck:vue && yarn typecheck:angular && yarn typecheck:svelte",
+    "typecheck:vue": "vue-tsc -p tsconfig.vue.json",
+    "typecheck:angular": "ngc -p tsconfig.angular.json",
+    "typecheck:svelte": "svelte-check --tsconfig ./tsconfig.svelte.json --fail-on-warnings"
   },
   "dependencies": {
     "next": "^16.4.5",
@@ -18,13 +21,22 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/compiler-cli": "^22.3.4",
+    "@angular/core": "^22.3.4",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.5",
+    "rxjs": "^7.8.2",
     "shiki": "^3.0.0",
-    "typescript": "^6.0.3"
+    "svelte": "^5.62.0",
+    "svelte-check": "^4.8.1",
+    "typescript": "^6.0.3",
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.3"
   },
   "packageManager": "yarn@4.17.0"
 }
