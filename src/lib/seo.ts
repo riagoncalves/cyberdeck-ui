@@ -60,7 +60,7 @@ export const libraryJsonLd = (componentCount: number) => ({
   name: SITE.name,
   description: SITE.description,
   url: SITE.url,
-  programmingLanguage: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React'],
+  programmingLanguage: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Vue', 'Angular', 'Svelte'],
   runtimePlatform: 'Web browser',
   license: 'https://opensource.org/licenses/MIT',
   isAccessibleForFree: true,

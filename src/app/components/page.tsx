@@ -6,7 +6,7 @@ import { componentCount, getCategories } from '@/lib/registry';
 import { breadcrumbJsonLd, collectionJsonLd, pageMetadata } from '@/lib/seo';
 
 const TITLE = 'Components';
-const DESCRIPTION = `Browse ${componentCount()} cyberpunk UI components by type: buttons, typography, cards, forms, navigation, feedback, data display, overlays and backgrounds. Copy-paste HTML/CSS or React.`;
+const DESCRIPTION = `Browse ${componentCount()} cyberpunk UI components by type: buttons, typography, cards, forms, navigation, feedback, data display, overlays and backgrounds. Copy-paste HTML/CSS, React, Vue, Angular or Svelte.`;
 const PATH = '/components';
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
