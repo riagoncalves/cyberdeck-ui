@@ -2,16 +2,29 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import type { LoadedComponent, SourceFile } from '@/lib/registry';
+import type { Format, LoadedComponent, SourceFile } from '@/lib/registry';
 import { CopyButton } from './CopyButton';
 
 type View = 'preview' | 'code';
-type Format = 'html' | 'react';
 
 interface ToggleOption<T extends string> {
   value: T;
   label: string;
 }
+
+const FORMATS: ToggleOption<Format>[] = [
+  { value: 'html', label: 'HTML' },
+  { value: 'react', label: 'React' },
+  { value: 'vue', label: 'Vue' },
+  { value: 'angular', label: 'Angular' },
+  { value: 'svelte', label: 'Svelte' },
+];
+
+// Framework components load their stylesheet themselves: Angular through styleUrl, the others with an import.
+const styleNote = (format: Format) => {
+  if (format === 'html') return '';
+  return ` Save the CSS next to the component; it ${format === 'angular' ? 'loads it with styleUrl' : 'imports it'}.`;
+};
 
 function Toggle<T extends string>({ label, options, value, onChange }: {
   label: string;
@@ -60,6 +73,7 @@ function FileViewer({ files, componentName }: { files: SourceFile[]; componentNa
 export function ComponentShowcase({ component }: { component: LoadedComponent }) {
   const [view, setView] = useState<View>('preview');
   const [format, setFormat] = useState<Format>('html');
+  const code = component.formats[format];
 
   return (
     <div className='site-showcase'>
@@ -77,7 +91,7 @@ export function ComponentShowcase({ component }: { component: LoadedComponent })
             setFormat(next);
             setView('code');
           }}
-          options={[{ value: 'html', label: 'HTML' }, { value: 'react', label: 'React' }]}
+          options={FORMATS}
         />
       </div>
 
@@ -90,24 +104,24 @@ export function ComponentShowcase({ component }: { component: LoadedComponent })
           loading='lazy'
           style={{ height: component.previewHeight ?? 200 }}
         />
-      ) : format === 'html' ? (
-        <FileViewer key='html' files={component.htmlFiles} componentName={component.name} />
       ) : (
         <>
-          <FileViewer key='react' files={component.reactFiles} componentName={component.name} />
-          <div className='site-usage'>
-            <div className='site-usage__label'>
-              <span>Usage</span>
-              <CopyButton text={component.usage} label={`Copy ${component.name} usage`} />
+          <FileViewer key={format} files={code.files} componentName={component.name} />
+          {code.usage && (
+            <div className='site-usage'>
+              <div className='site-usage__label'>
+                <span>Usage</span>
+                <CopyButton text={code.usage.code} label={`Copy ${component.name} usage`} />
+              </div>
+              <div className='site-code' dangerouslySetInnerHTML={{ __html: code.usage.highlighted }} />
             </div>
-            <div className='site-code' dangerouslySetInnerHTML={{ __html: component.usageHighlighted }} />
-          </div>
+          )}
         </>
       )}
 
       <p className='site-requires'>
         Needs the shared <Link href='/docs/getting-started#tokens'>design tokens</Link>.
-        {format === 'react' && view === 'code' && ' Save the CSS next to the component; it imports it.'}
+        {view === 'code' && styleNote(format)}
       </p>
     </div>
   );
