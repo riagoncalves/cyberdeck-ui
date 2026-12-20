@@ -65,17 +65,6 @@ src/
 
 At build time, each component's files are read from `registry/`, highlighted with Shiki and turned into a preview document. The site shows the code for every format. Previews render in a sandboxed iframe from exactly the HTML, CSS and JS you copy, so what you see is what you get. The site itself uses the library's components.
 
-## Adding a component
-
-1. Create `registry/<category>/<slug>/` with `<slug>.html`, `<slug>.css` and an optional `<slug>.js`.
-2. Add the framework versions, each loading `./<slug>.css`:
-   - `<Name>.tsx` (React) and `<Name>.vue` (Vue): `import './<slug>.css'`.
-   - `<Name>.svelte` (Svelte): `import './<slug>.css'` in the `<script>`.
-   - `<slug>.component.ts` (Angular): a standalone component with `styleUrl: './<slug>.css'` and `encapsulation: ViewEncapsulation.None`.
-3. Prefix every class with `cy-` and use the tokens (`var(--cy-cyan)`, `var(--cy-font-mono)`, …) instead of hard-coded values.
-4. Add an entry to the category in `registry/index.ts`: name, description, a usage example for each framework and, if needed, `previewHeight` and `previewLayout`.
-5. Run `yarn typecheck && yarn lint && yarn build`.
-
 ## SEO and AI discoverability
 
 - `sitemap.xml`, `robots.txt` (search engines and AI crawlers explicitly allowed) and a web app manifest.
@@ -89,6 +78,10 @@ At build time, each component's files are read from `registry/`, highlighted wit
 Static export, ready for Netlify: `netlify.toml` sets the build command (`yarn build`), the publish directory (`out`) and Node 24.
 
 Analytics use [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/), which is cookieless. Set `NEXT_PUBLIC_CF_BEACON_TOKEN` in the Netlify environment variables to turn it on. Builds without it, such as local ones, don't load the beacon.
+
+## Contributing
+
+Contributions are welcome: bug fixes, new components, accessibility improvements and docs. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the setup, the conventions every component follows and the checks to run before opening a pull request.
 
 ## License
 
